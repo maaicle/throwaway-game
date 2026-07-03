@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dg5ji0b3jhpat"]
+
+[ext_resource type="PackedScene" uid="uid://bnv3tha8q8sb1" path="res://scenes/player/Player.tscn" id="1_751o5"]
+[ext_resource type="PackedScene" uid="uid://crpmwpndkd8v7" path="res://scenes/items/coin.tscn" id="2_cne4c"]
+[ext_resource type="Script" uid="uid://cc5pi7kli482c" path="res://scenes/level/ScoreLabel.gd" id="3_l1x8v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wh2ir"]
+size = Vector2(12.499999, 605)
+
+[node name="Node2D" type="Node2D" unique_id=783759279 groups=["player"]]
+
+[node name="WallLeft" type="StaticBody2D" parent="." unique_id=66194283]
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallLeft" unique_id=173496155]
+shape = SubResource("RectangleShape2D_wh2ir")
+
+[node name="WallTop" type="StaticBody2D" parent="." unique_id=841333562]
+position = Vector2(0, -300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallTop" unique_id=859027307]
+position = Vector2(0, -1)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_wh2ir")
+
+[node name="WallBottom" type="StaticBody2D" parent="." unique_id=541337144]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallBottom" unique_id=2129718311]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_wh2ir")
+
+[node name="WallRight" type="StaticBody2D" parent="." unique_id=2012576228]
+position = Vector2(300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallRight" unique_id=2003345595]
+shape = SubResource("RectangleShape2D_wh2ir")
+
+[node name="CharacterBody2D" parent="." unique_id=2121369241 instance=ExtResource("1_751o5")]
+position = Vector2(2, -1)
+
+[node name="Coin" parent="." unique_id=1782022617 instance=ExtResource("2_cne4c")]
+position = Vector2(-228, -172)
+
+[node name="Coin2" parent="." unique_id=353621399 instance=ExtResource("2_cne4c")]
+position = Vector2(172, -151)
+
+[node name="Coin3" parent="." unique_id=1591847222 instance=ExtResource("2_cne4c")]
+position = Vector2(-238, 223)
+
+[node name="Coin4" parent="." unique_id=47801039 instance=ExtResource("2_cne4c")]
+position = Vector2(237, 217)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1403831434]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1777276812]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 81.0
+offset_bottom = 43.0
+text = "Score: 0"
+script = ExtResource("3_l1x8v")
